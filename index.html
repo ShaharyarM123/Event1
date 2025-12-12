@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Events</title>
+</head>
+<body>
+    <h1>Hello Events</h1>
+
+<!-- 1. Click to Change Background -->
+<button onclick="changeBg()">Change Background</button>
+
+<!-- 2. Toggle Light / Dark -->
+<button onclick="toggleMode()">Toggle Mode</button>
+
+<!-- 3. Hide Element -->
+<p id="hideP" onclick="hideP()">Click me to hide</p>
+
+<!-- 4. Counter -->
+<h3 id="count">0</h3>
+<button onclick="inc()">Increase</button>
+<button onclick="dec()">Decrease</button>
+
+<!-- 5. Disable Button -->
+<button id="onlyOnce" onclick="disableBtn()">Click Once</button>
+
+<br><br>
+
+<!-- 6. Live Character Count (Using onchange only when user unfocuses) -->
+<textarea id="txt" onchange="countChars()"></textarea>
+<p id="charResult">Characters: 0</p>
+
+<!-- 7. Password Strength (Using onchange) -->
+<input type="password" id="pass" onchange="checkPass()">
+<p id="passMsg"></p>
+
+<!-- 8. Enter to "Submit" (Simulated with a button) -->
+<form onsubmit="return enterSubmit()">
+    <input id="enterField">
+    <button>Submit</button>
+</form>
+<p id="enterMsg"></p>
+
+<!-- 9. Auto Uppercase (Using onchange) -->
+<input id="up" onchange="makeUpper()">
+
+<!-- 10. Forbidden Words -->
+<form onsubmit="return checkForbidden()">
+    <input id="forb">
+    <button>Submit</button>
+</form>
+<p id="forbMsg"></p>
+
+<br>
+
+<!-- 11. Dynamic Dropdown -->
+<select id="country" onchange="loadCities()">
+    <option value="">Select</option>
+    <option value="pak">Pakistan</option>
+    <option value="usa">USA</option>
+</select>
+
+<select id="cities"></select>
+
+<br><br>
+
+<!-- 12. Simple Form Validation -->
+<form onsubmit="return validateForm()">
+    <input id="name" placeholder="Name">
+    <input id="email" placeholder="Email">
+    <button>Submit</button>
+</form>
+<p id="formError"></p>
+
+<!-- 13. Show/Hide Password -->
+<input id="pw" type="password">
+<input type="checkbox" onchange="togglePW()"> Show Password
+
+<br><br>
+
+<!-- 14. Color Picker -->
+<input type="color" onchange="setColor(this.value)">
+<div id="box" style="width:100px; height:40px;"></div>
+
+<br>
+
+<!-- 15. Checkbox Agreement -->
+<input type="checkbox" id="agree" onchange="toggleSubmit()">
+<button id="submitBtn" disabled>Submit</button>
+
+<br><br>
+
+<!-- 16. Image Hover Preview -->
+<img src="small.jpg" onmouseover="showBig()" onmouseout="hideBig()">
+<img id="big" src="big.jpg" style="display:none; width:150px">
+
+<br><br>
+
+<!-- 17. Scroll Reveal Button (Cannot use scroll event → use hover simulation) -->
+<p onmouseover="showTop()" onmouseout="hideTop()">Hover to reveal button</p>
+<button id="topBtn" style="display:none" onclick="topFake()">Top</button>
+
+<!-- 18. Form Auto Save (Using onchange) -->
+<input id="auto" onchange="saveAuto()">
+
+<!-- 19. Click Outside to Close Modal -->
+<div id="modal" style="display:none; padding:20px; background:#ccc;">Modal</div>
+<button onclick="openModal()">Open Modal</button>
+<p onclick="closeModal()">Click here to close modal (outside)</p>
+
+<!-- 20. Key Logger (Using onchange — logs final text) -->
+<input id="keyField" onchange="logKeys()">
+<div id="showKeys"></div>
+
+
+    <script src="app.js"></script>
+    
+</body>
+</html>
